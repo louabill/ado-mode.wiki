@@ -38,7 +38,7 @@ By default, `ado-mode` is set up for people running on a single small monitor. H
 
 If you have dual monitors, so that Emacs and Stata don't overlap, you can automatically come back to Emacs after submitting code. Simply change the **Ado Comeback Flag** to 't' for this to work. This can also be changed on a buffer-by-buffer basis from the Ado-mode menu which appears when in `ado-mode`.
 
-## <a name="multipleInstances"></a>Multiple Instances
+## [Multiple Instances](#multipleInstances)
 
 As of version 1.11.1.2, `ado-mode` can work with multiple instances of Stata. This feature works in MS Windows only, because Mac OS X is not designed to distinguish between multiple instances of the same application. In any case, here is how it works.
 
