@@ -16,7 +16,7 @@ There are four ways that `ado-mode` can get Stata to run code: via the Command w
 
 <dl>
 <dt>Command window</dt>
-<dd>If code is passed to the Command window, the commands are kept in the Review window. You may still use `///` continuations, `//` and `/* ... */` comments, because these will be stripped before the text is sent to Stata. Working this way is allows using Emacs as though it were the Command window, while allowing reuse of old commands from within Stata. This is the default behavior.
+<dd>If code is passed to the Command window, the commands are kept in the Review window. You may still use <code>///<code> continuations, `//` and `/* ... */` comments, because these will be stripped before the text is sent to Stata. Working this way is allows using Emacs as though it were the Command window, while allowing reuse of old commands from within Stata. This is the default behavior.
 </dd>
 
 <dt>Do-file</dt>
@@ -38,7 +38,7 @@ By default, `ado-mode` is set up for people running on a single small monitor. H
 
 If you have dual monitors, so that Emacs and Stata don't overlap, you can automatically come back to Emacs after submitting code. Simply change the **Ado Comeback Flag** to 't' for this to work. This can also be changed on a buffer-by-buffer basis from the Ado-mode menu which appears when in `ado-mode`.
 
-## [Multiple Instances](#multipleInstances)
+## <a name="multipleInstances"></a>Multiple Instances
 
 As of version 1.11.1.2, `ado-mode` can work with multiple instances of Stata. This feature works in MS Windows only, because Mac OS X is not designed to distinguish between multiple instances of the same application. In any case, here is how it works.
 
@@ -53,6 +53,7 @@ When these filters are specified, emacs will look at all running instances and c
 Some examples:
 
 For each of the following, suppose that there are two instances of StataMP 11.1, one instance of StataSE 10.1 running, and one instance of StataMP 10.1 running.
+
 * If no filters are set and the `ado-strict-match-flag` is nil, there will be 4 matching Statas. If the `ado-send-to-all-flag` is `nil`, you will get an error, if the `ado-send-to-all flag` is true, all 4 instances will get the same command. If `ado-strict-match-flag` is `t`, there will also be 4 matching Statas, so there will be no difference in behavior.
 * If `ado-stata-flavor` is `"SE"`, and the other filters are unset, there will be 1 matching instance of Stata, regardless of the state of the
       `ado-strict-match-flag`: StataSE 10.1, so it alone will get the code.
@@ -62,7 +63,7 @@ For each of the following, suppose that there are two instances of StataMP 11.1,
 This implementation was created in the vacuum of my mind, so if you have a better idea of how this should be set up, please [let me know](&#109;&#97;&#105;&#108;&#116;&#111;:&#98;&#114;&#105;&#115;&#105;&#110;&#103;&#64;&#109;&#97;&#99;&#46;&#99;&#111;&#109;). For all you emacs-hackers out there, please treat this feature as a **beta** feature, and do not depend on its current implementation staying stable. Frankly, I'm always on a Mac, so I never use multiple instances of Stata, and I'm not sure what habits multiple-instance-users have.
 
 
-## [Innards](#innards)
+## <a name="innards"></a>Innards
 
 The mechanism by which this works is fairly straightforward. I've done my best to separate things done easily within Emacs from those which are platform specific, in the hope that it will make porting to other platforms simpler. When you hit `M-RET`, this is what happens:
 
