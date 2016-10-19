@@ -53,31 +53,37 @@ When these filters are specified, emacs will look at all running instances and c
 Some examples:
 
 For each of the following, suppose that there are two instances of StataMP 11.1, one instance of StataSE 10.1 running, and one instance of StataMP 10.1 running.
-* If no filters are set and the `ado-strict-match-flag` is nil, there will be 4 matching Statas. If the `ado-send-to-all-flag` is `nil`, you will get an error, if the `ado-send-to-all flag` is true, all 4 instances will get the same command. If `ado-strict-match-flag` is `t`, there will also be 4 matching Statas, so there will be no difference in behavior.</li>
+* If no filters are set and the `ado-strict-match-flag` is nil, there will be 4 matching Statas. If the `ado-send-to-all-flag` is `nil`, you will get an error, if the `ado-send-to-all flag` is true, all 4 instances will get the same command. If `ado-strict-match-flag` is `t`, there will also be 4 matching Statas, so there will be no difference in behavior.
 * If `ado-stata-flavor` is `"SE"`, and the other filters are unset, there will be 1 matching instance of Stata, regardless of the state of the
-      `ado-strict-match-flag`: StataSE 10.1, so it alone will get the code.</li>
-* If `ado-stata-version` is `12`, and `ado-stata-flavor` is `"MP"`, there will be 0 matching Statas if the `ado-strict-match-flag` is `t` (because no Stata is Stata 12), but there will be 3 matching Statas if `ado-strict-matching` is `nil`, because the 3 StataMP instances will all match 2 out of 3 filters (the `"MP"` filter and the unset filter).</li>
+      `ado-strict-match-flag`: StataSE 10.1, so it alone will get the code.
+* If `ado-stata-version` is `12`, and `ado-stata-flavor` is `"MP"`, there will be 0 matching Statas if the `ado-strict-match-flag` is `t` (because no Stata is Stata 12), but there will be 3 matching Statas if `ado-strict-matching` is `nil`, because the 3 StataMP instances will all match 2 out of 3 filters (the `"MP"` filter and the unset filter).
 
 
 This implementation was created in the vacuum of my mind, so if you have a better idea of how this should be set up, please [let me know](&#109;&#97;&#105;&#108;&#116;&#111;:&#98;&#114;&#105;&#115;&#105;&#110;&#103;&#64;&#109;&#97;&#99;&#46;&#99;&#111;&#109;). For all you emacs-hackers out there, please treat this feature as a **beta** feature, and do not depend on its current implementation staying stable. Frankly, I'm always on a Mac, so I never use multiple instances of Stata, and I'm not sure what habits multiple-instance-users have.
 
 
-## <a name="innards"></a>Innards
+## [Innards](#innards)
 
 The mechanism by which this works is fairly straightforward. I've done my best to separate things done easily within Emacs from those which are platform specific, in the hope that it will make porting to other platforms simpler. When you hit `M-RET`, this is what happens:
 
 1. `ado-mode` copies what is selected into a string. If nothing is selected, it copies whatever command the insertion point is sitting in or just after.</li>
+
 2. `ado-mode` looks to see if the code will be sent to Stata's Command window. If it will be, `ado-mode` strips out all comments, and changes continuations to be single line commands. This keeps the Command window from getting indigestion and heaving red text all over the Results window.</li> 
+
 3. Whether destined for a do-file or the Command window, `ado-mode` makes sure there is exactly one trailing end-of-line. This ensures all the code gets executed while avoiding extra nothingness in the Results window.</li>
+
 4. `ado-mode` then puts the resulting commands into the clipboard (and kill-ring) so it can be sent to Stata.</li>
+
 5. An applescript is called at this time to take whatever is on the clipboard and send it to Stata. This is the one step that needs to be ported to other platforms.</li>
 
 This is all there is to it.
 
 Here are some limitations:
 
-* If there are multiple instances of Stata running, the current scripts will refuse to do anything. This is to keep if from sending commands to an arbitrary instance of Stata.</li>
+* If there are multiple instances of Stata running, the current scripts will refuse to do anything. This is to keep if from sending commands to an arbitrary instance of Stata.
+
 * If there are multiple flavors of Stata installed, life will be easier if you pass code directly to the Command window while one flavor is running. If you want a particular flavor to run, you can tell Emacs where Stata's home folder is in the **ado-stata-home** variable and put **one** flavor into the **Ado Stata Flavors** field in the customizations. This should be the 2-letter flavor (e.g. SE or IC or MP). (Note: do not worry if Emacs is unhappy at the start that there is a mismatch for `ado-stata-home`. Setting it to an existing directory will make Emacs happy, but is not necessary if you have just one flavor installed.)
+
 *`ado-mode` can get confused when automatically sending without selecting if there are nested comments or comments in the middle of a command or other bizarre forms of commenting.
 
 Enjoy!
