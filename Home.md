@@ -1,7 +1,5 @@
-Welcome to the ado-mode wiki!
+Welcome to the `ado-mode` wiki!
 
-This is currently a stub while I fix it locally. Jeez, I dislike editing things live on the web.
+There is not much here, because most useful info is currently in the `readme` and `install` files for the project as a whole.
 
-Here is an attempt to link to [how sending code from emacs to Stata works](send2stata).
-
-Here is some [testing](testing) which you can ignore.
+Still, here is some info about [how sending code from emacs to Stata works](send2stata).
