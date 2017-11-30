@@ -25,7 +25,8 @@ Now a deflist
 * a second thing  
   this is something
 
-* something with more spaces{&nbsp;}{&nbsp;}{&nbsp;}{&nbsp;}
+* something with more spaces  
+&nbsp;&nbsp;&nbsp;&nbsp;
   this is something
 
 Urg.
