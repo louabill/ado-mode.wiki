@@ -19,13 +19,13 @@ now a list with breaks
 
 Now a deflist
 
-* test of a deflist/
+* test of a deflist /
+    this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...
+
+* a second thing /
   this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...
 
-* a second thing/
-  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...
-
-* something with more spaces/
+* something with more spaces /
 &nbsp;&nbsp;&nbsp;&nbsp;
   this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...
 
