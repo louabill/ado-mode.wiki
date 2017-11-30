@@ -1,8 +1,8 @@
 ## Sending Code from Emacs to Stata
 
-Starting with version 1.10.1.1, `ado-mode` can send code from the emacs file you are editing directly to a running instance of Stata. As of the version 1.15.1.0, it works on macOS, Microsoft Windows, and Ubuntu or Debian linuxes. The framework is built so that it should not be too hard to get it working for another Unixes. (see the [innards][#innards] section below). Of course this last statement is theoretical: in reality there are so many windows managers in Unix, that it could be hard to maintain a different set of scripts for each windows manager.
+Starting with version 1.10.1.1, `ado-mode` can send code from the emacs file you are editing directly to a running instance of Stata. As of the version 1.15.1.0, it works on macOS, Microsoft Windows, and Ubuntu or Debian linuxes. The framework is built so that it should not be too hard to get it working for another Unixes. (see the [innards](#innards) section below). Of course this last statement is theoretical: in reality there are so many windows managers in Unix, that it could be hard to maintain a different set of scripts for each windows manager.
 
-Starting with version 1.11.1.2, `ado-mode` can even send code to targeted instances (or all instances) of Stata under MS Windows. See the [multiple instances][#multipleInstances] section below.
+Starting with version 1.11.1.2, `ado-mode` can even send code to targeted instances (or all instances) of Stata under MS Windows. See the [multiple instances](#multipleInstances) section below.
 
 ### What gets sent?
 
@@ -14,29 +14,25 @@ There are a couple of  choices that can be made about how code is sent to Stata.
 #### Modes of Work
 
 There are four ways that `ado-mode` can get Stata to run code: via the Command window, via a temporary include file, via a temporary do-file, or via a menu-item running a temporary do-file. These four choices populate the Review window differently
-<dl>
-<dt>Command window</dt>
-<dd>If code is passed to the Command window, the commands are kept in the Review window. You may still use `///` continuations, `//` and `/* ... */` comments, because these will be stripped before the text is sent to Stata. Working this way is allows using Emacs as though it were the Command window, while allowing reuse of old commands from within Stata. This is the default behavior.
-</dd>
 
-<dt>Do-file</dt>
-<dd>To mimic working out of the Do-file editor, you can tell `ado-mode` to send code to Stata via a temporary do-file. No individual commands appear in the Review window. Many `do .../feedStata.do` commands appear, though (as when using the Do-file editor). To use this option, change the <br>
-<strong>Ado Submit Default</strong> to `dofile`.
-</dd>
+* _Command window_  
+  If code is passed to the Command window, the commands are kept in the Review window. You may still use `///` continuations, `//` and `/* ... */` comments, because these will be stripped before the text is sent to Stata. Working this way is allows using Emacs as though it were the Command window, while allowing reuse of old commands from within Stata. This is the default behavior.
 
-<dt>Include file</dt>
-<dd>This is identical to working via do-files, with one major improvement: the command used to execute the file is `include` instead of `do`. This means that local macros retain their values. This mode is very useful When sending snippets of code from a larger do-file, because it allows working incrementally. Just as when working via do-files, no individual commands appear in the Review window. Many `include .../feedStata.do` commands appear, though. To use this option, change the <strong>Ado Submit Default</strong> to `include`. Many thanks to David Lucca for suggesting this.
-</dd>
+* _Do-file_  
+  To mimic working out of the Do-file editor, you can tell `ado-mode` to send code to Stata via a temporary do-file. No individual commands appear in the Review window. Many `do .../feedStata.do` commands appear, though (as when using the Do-file editor). To use this option, change the
+**Ado Submit Default** setting to `dofile`.
 
-<dt>Menu</dt>
-<dd>To mimic using the Do-file editor without putting any commands in the Review window at all, tell `ado-mode` to send code to Stata using a menu item. In return for not filling up the Review window, this gives somewhat odd-looking results in the results window, because there will be no command prompt (`.`) in front of any command. To use this option change the <strong>Ado submit default</strong> to `menu`. (Many thanks to Elliot Lowy and his [presentation][www.stata.com/meeting/wcsug07/abstracts.html#lowy2] about [passing code][http://datadata.info/jedit] in [jEdit][jedit.org] for inspiring this way to work)</dd>
-</dl>
+* _Include file_  
+  This is identical to working via do-files, with one major improvement: the command used to execute the file is `include` instead of `do`. This means that local macros retain their values. This mode is very useful When sending snippets of code from a larger do-file, because it allows working incrementally. Just as when working via do-files, no individual commands appear in the Review window. Many `include .../feedStata.do` commands appear, though. To use this option, change the **Ado Submit Default** setting to `include`. Many thanks to David Lucca for suggesting this.
+
+* _Menu_  
+  To mimic using the Do-file editor without putting any commands in the Review window at all, tell `ado-mode` to send code to Stata using a menu item. In return for not filling up the Review window, this gives somewhat odd-looking results in the results window, because there will be no command prompt (`.`) in front of any command. To use this option change the **Ado submit default** to `menu`. (Many thanks to Elliot Lowy and his [presentation][www.stata.com/meeting/wcsug07/abstracts.html#lowy2] about [passing code][datadata.info/jedit] in [jEdit][jedit.org] for inspiring this way to work)
 
 #### Dual Monitors <i>vs.</i> Little Laptop Screen
 
 By default, `ado-mode` is set up for people running on a single small monitor. Hence, when code is sent over to Stata for consumption, Stata remains in the foreground after completing its meal.
 
-If you have two or more monitors, so that Emacs and Stata don't overlap, you can automatically come back to Emacs after submitting code. Simply change the <strong>Ado Comeback Flag</strong> to `t` for this to work. This can also be changed on a buffer-by-buffer basis from the Ado-mode menu which appears when in `ado-mode`.
+If you have two or more monitors, so that Emacs and Stata don't overlap, you can automatically come back to Emacs after submitting code. Simply change the **Ado Comeback Flag** to `t` for this to work. This can also be changed on a buffer-by-buffer basis from the Ado-mode menu which appears when in `ado-mode`.
 
 ## <a name="multipleInstances"></a>Multiple Instances
 
@@ -44,12 +40,11 @@ As of version 1.11.1.2, `ado-mode` can work with multiple instances of Stata. Th
 
 How the code is sent is ruled by 5 options:
 
-* `ado-send-to-all-flag`: if this is `t`, then all instances get the sent
-      code.
+* `ado-send-to-all-flag`: if this is `t`, then all instances get the sent code.
 
 *  otherwise use `ado-stata-version`, `ado-stata-flavor`, and `ado-stata-instance`:
 
-When these filters are specified, emacs will look at all running instances and count the number of these that are matched (note that the default values will match any Stata). If `ado-strict-match-flag` is `nil` (the default), *all* Statas which tie for most matches are considered candidates for the code. (This is done so that when all are at their default values, they will always match any running Stata.) If `ado-strict-match-flag` is `t`, then only those instances which match all 3 filters are candidates.</p>
+When these filters are specified, emacs will look at all running instances and count the number of these that are matched (note that the default values will match any Stata). If `ado-strict-match-flag` is `nil` (the default), **all** Statas which tie for most matches are considered candidates for the code. (This is done so that when all are at their default values, they will always match any running Stata.) If `ado-strict-match-flag` is `t`, then only those instances which match all 3 filters are candidates.</p>
 
 Some examples:
 
@@ -81,7 +76,7 @@ This is all there is to it.
 
 #### A couple of final notes.
 
-* If there are multiple flavors of Stata installed, life will be easier if you pass code directly to the Command window while one flavor is running. If you want a particular flavor to run, you can tell Emacs where Stata's home folder is in the <strong>ado-stata-home</strong> variable and put <strong>one</strong> flavor into the <strong>Ado Stata Flavors</strong> field in the customizations. This should be the 2-letter flavor (e.g. SE or IC or MP). (Note: do not worry if Emacs is unhappy at the start that there is a mismatch for `ado-stata-home`. Setting it to an existing directory will make Emacs happy, but is not necessary if you have just one flavor installed.)
+* If there are multiple flavors of Stata installed, life will be easier if you pass code directly to the Command window while one flavor is running. If you want a particular flavor to run, you can tell Emacs where Stata's home folder is in the **ado-stata-home** variable and put **one** flavor into the **Ado Stata Flavors** field in the customizations. This should be the 2-letter flavor (e.g. SE or IC or MP). (Note: do not worry if Emacs is unhappy at the start that there is a mismatch for `ado-stata-home`. Setting it to an existing directory will make Emacs happy, but is not necessary if you have just one flavor installed.)
 
 * `ado-mode` can get confused when automatically sending without selecting if there are nested comments or comments in the middle of a command or other bizarre forms of commenting.
 
