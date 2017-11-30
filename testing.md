@@ -20,14 +20,14 @@ now a list with breaks
 Now a deflist
 
 * test of a deflist  
-  this is something
+  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...
 
 * a second thing  
-  this is something
+  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...
 
 * something with more spaces  
 &nbsp;&nbsp;&nbsp;&nbsp;
-  this is something
+  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...  this repeats again and again...
 
 Urg.
 
